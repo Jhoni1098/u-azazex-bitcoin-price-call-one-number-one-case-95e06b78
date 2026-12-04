@@ -25,7 +25,13 @@ function main(): void {
   }
   console.log(FORECAST);
   console.log(`(${length} characters)`);
-  writeFileSync(join(here, "entry.txt"), FORECAST + "\n", "utf8");
+  // Best-effort record next to the source: the grader runs with /bot
+  // read-only, so a failed repo write must never fail the run.
+  try {
+    writeFileSync(join(here, "entry.txt"), FORECAST + "\n", "utf8");
+  } catch {
+    // entry.txt is already committed in the repo; /output is the record.
+  }
   // The grader reads /output/entry.txt; write there too when possible.
   try {
     mkdirSync("/output", { recursive: true });
